@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "nombre": "Espresso de la casa",
+        "descripcion": "Un café intenso y aromático, ideal para los amantes del buen café.",
+        "precio": 3500,
+        "imagen": "img/espresso.jpg"
+    },
+    {
+        "id": 2,
+        "nombre": "Latte cremoso",
+        "descripcion": "Una combinación suave de café espresso y leche cremosa.",
+        "precio": 4200,
+        "imagen": "img/latte.jpg"
+    },
+    {
+        "id": 3,
+        "nombre": "Medialunas",
+        "descripcion": "Medialunas frescas y doradas, perfectas para acompañar tu café.",
+        "precio": 2800,
+        "imagen": "img/medialunas.jpg"
+    },
+    {
+        "id": 4,
+        "nombre": "Porción de torta",
+        "descripcion": "Una deliciosa porción de torta para disfrutar en cualquier momento.",
+        "precio": 4500,
+        "imagen": "img/torta.jpg"
+    },
+    {
+        "id": 5,
+        "nombre": "Tostadas de campo",
+        "descripcion": "Tostadas crocantes, ideales para un desayuno especial.",
+        "precio": 4000,
+        "imagen": "img/tostadas.jpg"
+    },
+    {
+        "id": 6,
+        "nombre": "Cappuccino",
+        "descripcion": "Café espresso con leche vaporizada y una suave capa de espuma.",
+        "precio": 4500,
+        "imagen": "img/capuccino.jpg"
+    }
+]

@@ -353,12 +353,12 @@ textarea:focus-visible {
     color: var(--color-primary-dark);
 }
 
-.product-info > p:not(.price) {
+.product-info > p:not(.product-price) {
     color: var(--color-text-light);
     font-size: 0.95rem;
 }
 
-.price {
+.product-price {
     margin-top: auto;
     margin-bottom: 0;
     padding-top: 10px;
@@ -436,53 +436,21 @@ textarea:focus-visible {
     box-shadow: var(--shadow-hover);
 }
 
-.review-stars {
+.stars {
     margin-bottom: 20px;
     color: #a47735;
     font-size: 1.15rem;
     letter-spacing: 3px;
 }
 
-.review-card blockquote {
-    margin: 0 0 24px;
+.review-card p {
     color: var(--color-text-light);
     font-style: italic;
 }
 
-.review-author {
+.review-card h3 {
     margin-bottom: 0;
     color: var(--color-primary-dark);
-    font-weight: 700;
-}
-
-.reviews-disclaimer {
-    margin: 30px auto 0;
-    color: var(--color-text-light);
-    font-size: 0.85rem;
-    text-align: center;
-}
-
-
-.contact {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 70px;
-
-    background-color: #e9dece;
-}
-
-.contact-content h2 {
-    margin-bottom: 22px;
-    color: var(--color-primary-dark);
-}
-
-.contact-content > p:not(.eyebrow) {
-    color: var(--color-text-light);
-}
-
-.contact-details {
-    margin-top: 32px;
 }
 
 .contact-details p {
@@ -650,8 +618,7 @@ textarea:focus-visible {
         height: 420px;
     }
 
-    .about,
-    .contact {
+    .about {
         gap: 40px;
     }
 
@@ -758,12 +725,6 @@ textarea:focus-visible {
         padding: 25px;
     }
 
-
-    .contact {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
     .contact-form {
         padding: 25px 20px;
     }
@@ -828,13 +789,25 @@ textarea:focus-visible {
 
 /* CONTACTO */
 
+.contact {
+    display: block;
+    width: 100%;
+    background-color: #e9dece;
+}
+
 .contact-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 70px;
+
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.contact-details {
+    min-width: 0;
 }
 
 .contact-details .section-heading {
@@ -871,7 +844,9 @@ textarea:focus-visible {
 }
 
 /* Adaptación para celulares */
+
 @media (max-width: 768px) {
+
     .contact-layout {
         grid-template-columns: 1fr;
         gap: 35px;
@@ -887,37 +862,142 @@ textarea:focus-visible {
 }
 
 
-/* AJUSTES DE DISTRIBUCIÓN DE CONTACTO */
+/* CARRITO */
 
-.contact {
-    display: block;
-    width: 100%;
-}
-
-.contact-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 70px;
-    width: 100%;
-    max-width: 1200px;
+#cart-container {
+    width: min(100%, 1000px);
     margin: 0 auto;
 }
 
-.contact-details {
-    min-width: 0;
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 22px;
+    margin-bottom: 18px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-soft);
 }
 
-.contact-form {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
+.cart-item h3 {
+    margin-bottom: 8px;
+    color: var(--color-primary-dark);
 }
 
-/* Adaptación para celulares */
-@media (max-width: 768px) {
-    .contact-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
+.cart-item p {
+    margin-bottom: 0;
+    color: var(--color-text-light);
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cart-actions button {
+    padding: 7px 13px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-background);
+    color: var(--color-primary-dark);
+    cursor: pointer;
+}
+
+.cart-total {
+    margin-top: 30px;
+    text-align: right;
+    color: var(--color-primary-dark);
+}
+
+.cart-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--color-text-light);
+}
+
+@media (max-width: 700px) {
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .cart-total {
+        text-align: center;
+    }
+}
+
+
+/* CLIMA */
+
+.weather-section {
+    padding: 30px 8%;
+    background-color: var(--color-background);
+}
+
+.weather-widget {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 35px;
+    background-color: #e9dece;
+    border-radius: var(--radius-large);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+}
+
+.weather-info {
+    text-align: left;
+}
+
+.weather-info h2 {
+    color: var(--color-primary-dark);
+    margin: 8px 0;
+}
+
+.weather-info p {
+    color: var(--color-text-light);
+}
+
+.weather-temperature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.weather-temperature span {
+    font-size: 40px;
+}
+
+.weather-temperature p {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .weather-widget {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 25px 20px;
+    }
+
+    .weather-info {
+        text-align: center;
     }
 }
